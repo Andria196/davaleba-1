@@ -1,0 +1,88 @@
+class Car:
+    def __init__(self, brand, model, year):
+        self.brand = brand
+        self.model = model
+        self.year = year
+
+    def drive(self):
+        print(f"{self.brand} {self.model} ({self.year}) - car worcking condition.")
+
+    def info(self):
+        print(f"this is  {self.year} year {self.brand} {self.model}.")
+
+
+class SportsCar(Car):
+    def __init__(self, brand, model, year, top_speed):
+        super().__init__(brand, model, year)
+        self.top_speed = top_speed
+
+    def drive(self):
+        print(f"at road it flyes {self.brand} {self.model} tops speesd is  {self.top_speed} km/h 280")
+
+
+class ElectricCar(Car):
+    def __init__(self, brand, model, year, battery_capacity):
+        super().__init__(brand, model, year)
+        self.battery_capacity = battery_capacity
+
+    def drive(self):
+        print(f"{self.brand} {self.model} drives electric ")
+
+
+class LuxuryCar(Car):
+    def __init__(self, brand, model, year, features):
+        super().__init__(brand, model, year)
+        self.features = features
+
+    def drive(self):
+        print(f"{self.brand} {self.model} offers comfort driving ")
+
+
+
+class HybridCar(Car):
+    def __init__(self, brand, model, year, battery_capacity, fuel_type):
+        super().__init__(brand, model, year)
+        self.battery_capacity = battery_capacity
+        self.fuel_type = fuel_type
+
+    def drive(self):
+        print(f"{self.brand} {self.model} works at electric engine, and {self.fuel_type}-on diesl or petrol")
+
+
+
+def compare_speed(car1, car2):
+    if hasattr(car1, 'top_speed') and hasattr(car2, 'top_speed'):
+        if car1.top_speed > car2.top_speed:
+            print(f"{car1.brand} {car1.model} more faster then {car2.brand} {car2.model}")
+        elif car1.top_speed < car2.top_speed:
+            print(f"{car2.brand} {car2.model} more faster than {car1.brand} {car1.model}")
+        else:
+            print("both car has same speed")
+    else:
+        print("compare can be only for sportcars!")
+
+
+
+sport1 = SportsCar("Ferrari", "F8", 2022, 340)
+sport2 = SportsCar("bmw", "e63 huriccane b10", 2008, 360)
+electric = ElectricCar("Tesla", "Model S", 2023, "100 kWh")
+luxury = LuxuryCar("Mercedes", "w140 s70", 1995, "chear heating, navigation, v12biturbo")
+hybrid = HybridCar("Toyota", "Prius", 2022, "50 kWh", "petrol")
+
+sport1.drive()
+sport1.info()
+
+sport2.drive()
+sport2.info()
+
+electric.drive()
+electric.info()
+
+luxury.drive()
+luxury.info()
+
+hybrid.drive()
+hybrid.info()
+
+
+compare_speed(sport1, sport2)
